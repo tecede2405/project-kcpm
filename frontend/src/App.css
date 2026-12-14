@@ -1,0 +1,18 @@
+.navbar{
+    position: sticky!important;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    justify-content: start;
+    box-shadow: 4px 0 8px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 768px) {
+  .footer{
+    padding: 15px 30px!important;
+  }
+  .product-detail{
+    margin : 0px!important;
+  }
+}

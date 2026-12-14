@@ -1,17 +1,17 @@
 # KẾ HOẠCH TRIỂN KHAI SCRUM & PHÂN CÔNG CÔNG VIỆC (JIRA)
 
-## 1. Thông tin Nhóm & Vai trò (6 thành viên)
-| STT | Họ và Tên | MSSV | Vai trò chuyên môn | Vai trò trên Jira |
+## 1. Thông tin Nhóm & Vai trò (6 thành viên — Chia theo độ khó Flow)
+| STT | Họ và Tên | MSSV | Flow phụ trách (theo độ khó) | Vai trò trên Jira |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | **Phan Quang Thoại** | `051205011407` | **Nhóm trưởng (Leader)** / Backend & Architecture | **Project Lead / Reporter chính / Reviewer** |
-| 2 | **Trần Phạm Đức Dũng** | `080206004116` | Backend Developer & DevOps (CI/CD, Cache, API) | **Assignee / Developer** |
-| 3 | **Lý Tấn Đạt** | `056206007504` | Frontend Developer (Client UI: Home, Search, Cart, Order) | **Assignee / Developer** |
-| 4 | **Mông Ngọc Quang** | `067206000767` | Frontend Developer (Admin UI: Dashboard, Products, Orders) | **Assignee / Developer** |
-| 5 | **Trần Thị Kiều** | `024305000015` | QA / Tester (Flow 1 & Flow 2, Postman API Testing) | **Reporter (Bug) / Assignee (QA)** |
-| 6 | **Trương Gia Thinh** | `087206007708` | QA / Tester (Flow 3 & Flow 4, Test Case & Weekly Report) | **Reporter (Bug) / Assignee (QA)** |
+| 1 | **Phan Quang Thoại** | `051205011407` | **Nhóm trưởng (Leader)** · **Flow 4** (Khó nhất: Admin & Dashboard) | **Project Lead / Reporter chính / Assignee** |
+| 2 | **Trần Phạm Đức Dũng** | `080206004116` | **Flow 4** (Khó nhất: Admin, Cache, CI/CD) | **Assignee / Developer** |
+| 3 | **Lý Tấn Đạt** | `056206007504` | **Flow 3** (Khá: Giỏ hàng & Đặt/Hủy đơn - Client) | **Assignee / Developer & QA** |
+| 4 | **Mông Ngọc Quang** | `067206000767` | **Flow 3** (Khá: Giỏ hàng & Đặt/Hủy đơn - API/UI) | **Assignee / Developer & QA** |
+| 5 | **Trần Thị Kiều** | `024305000015` | **Flow 2** (Dễ nhất: Xem, Lọc & Tìm kiếm Sản phẩm) | **Reporter (Bug) / Assignee (QA)** |
+| 6 | **Trương Gia Thinh** | `087206007708` | **Flow 1** (Dễ–TB: Đăng ký, Đăng nhập & Phân quyền) | **Reporter (Bug) / Assignee (QA)** |
 
 > **Quy tắc Jira (Scrum):**
-> - **Ai viết Task:** Nhóm trưởng (**Phan Quang Thoại**) tạo Epic/Story/Task đầu mỗi Sprint và gán `Reporter = Phan Quang Thoại`. Khi QA phát hiện lỗi trong quá trình test, QA (**Trần Thị Kiều / Trương Gia Thinh**) tạo Bug ticket với `Reporter = người phát hiện` và gán `Assignee` cho Dev phụ trách module đó.
+> - **Ai viết Task:** Nhóm trưởng (**Phan Quang Thoại**) tạo Epic/Story/Task đầu mỗi Sprint và gán `Reporter = Phan Quang Thoại`. Khi phát hiện lỗi trong quá trình test, thành viên tạo Bug ticket với `Reporter = người phát hiện` và gán `Assignee` cho người phụ trách Flow tương ứng.
 > - **Nội dung chi tiết mỗi Task Jira:** Mô tả rõ mục tiêu, đường dẫn file/API liên quan, Acceptance Criteria (tiêu chí hoàn thành) và link Test Case tương ứng.
 
 ---
@@ -19,32 +19,31 @@
 ## 2. Nhịp độ Sprint hàng tuần (Weekly Scrum Cadence)
 - **Mô hình Jira:** `Software Development > Scrum`
 - **Bắt đầu Sprint (Sprint Planning):** **Thứ 7 hàng tuần** (khởi tạo Sprint mới, ước lượng Story Point, phân công `Assignee`).
-- **Daily Meeting (Standup):** **15 phút mỗi ngày** (21:00 online) — 3 câu hỏi: *Hôm qua làm gì? Hôm nay làm gì? Có vướng mắc gì không?*
+- **Daily Meeting (Standup):** **15 phút mỗi ngày** (22:00 online) — 3 câu hỏi: *Hôm qua làm gì? Hôm nay làm gì? Có vướng mắc gì không?*
 - **Tổng kết Sprint & Report (Weekly Meeting — Cực kỳ quan trọng):** **Tối Thứ 6 tuần sau** (20:00) — Demo sản phẩm chạy thực tế, đối chiếu kết quả Test Case trên Postman/UI, xuất báo cáo tiến độ & burndown chart, chốt Sprint.
 
 ---
 
 ## 3. Lộ trình phân công chi tiết theo Sprint
 
-### Sprint 1 (Tuần 1: Thứ 7 → Tối Thứ 6) — Khởi tạo Repo, Tài liệu SRS & Flow 1 + Flow 2
+### Sprint 1 (Tuần 1: Thứ 7 → Tối Thứ 6) — Khởi tạo Repo, SRS & Flow 1 + Flow 2
 | Task ID | Loại | Nội dung công việc | Reporter | Assignee | Story Point |
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | `KCPM-1` | Task | Khởi tạo monorepo GitHub, `.gitignore`, `README.md`, cấu trúc `docs/` | Phan Quang Thoại | Phan Quang Thoại | 2 |
-| `KCPM-2` | Task | Hoàn thiện tài liệu đặc tả `docs/SRS.md` & danh sách RESTful API | Phan Quang Thoại | Phan Quang Thoại | 3 |
-| `KCPM-3` | Story | Kiểm tra & tối ưu Backend API Flow 1 (Auth) & Flow 2 (Product Cache + Index) | Phan Quang Thoại | Trần Phạm Đức Dũng | 5 |
-| `KCPM-4` | Story | Kiểm tra & tối ưu Frontend Header, Sidebar, Home, Search (fix spam API) | Phan Quang Thoại | Lý Tấn Đạt | 5 |
-| `KCPM-5` | Task | Thiết kế Test Case & Postman Collection cho Flow 1 & Flow 2 | Phan Quang Thoại | Trần Thị Kiều | 3 |
-| `KCPM-6` | Task | Thực thi test Flow 1 & Flow 2, ghi nhận kết quả vào `TEST_CASES.csv` & tổng hợp báo cáo tuần 1 | Phan Quang Thoại | Trương Gia Thinh | 3 |
+| `KCPM-2` | Task | Hoàn thiện tài liệu đặc tả `docs/SRS.md` (Use Case, Sequence, ERD, API) | Phan Quang Thoại | Phan Quang Thoại | 3 |
+| `KCPM-3` | Story | Kiểm thử & tối ưu **Flow 2** (API sản phẩm, Cache, Sidebar, Search) | Phan Quang Thoại | Trần Thị Kiều | 3 |
+| `KCPM-4` | Story | Kiểm thử & tối ưu **Flow 1** (Đăng ký, Đăng nhập, JWT, chặn quyền 403) | Phan Quang Thoại | Trương Gia Thinh | 3 |
+| `KCPM-5` | Story | Chuẩn bị API & UI cho **Flow 3** (Giỏ hàng, Đặt/Hủy đơn) | Phan Quang Thoại | Lý Tấn Đạt & Mông Ngọc Quang | 5 |
+| `KCPM-6` | Task | Thiết lập CI/CD (`.github/workflows/ci-cd.yml`) & hỗ trợ kỹ thuật Sprint 1 | Phan Quang Thoại | Trần Phạm Đức Dũng | 3 |
 
-### Sprint 2 (Tuần 2: Thứ 7 → Tối Thứ 6) — Flow 3 + Flow 4, Test Execution & CI/CD
+### Sprint 2 (Tuần 2: Thứ 7 → Tối Thứ 6) — Flow 3 + Flow 4, Postman & Weekly Report
 | Task ID | Loại | Nội dung công việc | Reporter | Assignee | Story Point |
 | :--- | :--- | :--- | :--- | :--- | :---: |
-| `KCPM-7` | Story | Kiểm thử & tối ưu Backend Flow 3 (Cart/Order) & Flow 4 (Dashboard Cache, `$lookup`) | Phan Quang Thoại | Trần Phạm Đức Dũng | 5 |
-| `KCPM-8` | Story | Hoàn thiện UI/UX Cart, Order History & Login/Register | Phan Quang Thoại | Lý Tấn Đạt | 5 |
-| `KCPM-9` | Story | Hoàn thiện UI/UX Admin Dashboard (Charts), Quản lý sản phẩm (`/page`), Quản lý đơn hàng | Phan Quang Thoại | Mông Ngọc Quang | 5 |
-| `KCPM-10` | Task | Thiết kế & chạy Postman Collection đầy đủ 4 Main Flows (`MobileShop.postman_collection.json`) | Phan Quang Thoại | Trần Thị Kiều | 3 |
-| `KCPM-11` | Task | Thực thi toàn bộ Test Case UI + API, tổng hợp `TEST_REPORT.md` & Weekly Report | Phan Quang Thoại | Trương Gia Thinh | 5 |
-| `KCPM-12` | Task | Thiết lập GitHub Actions CI/CD (`.github/workflows/ci-cd.yml`) & Automation Deploy (Render + Vercel) | Phan Quang Thoại | Trần Phạm Đức Dũng | 3 |
+| `KCPM-7` | Story | Hoàn thiện & kiểm thử **Flow 3** (Cart stepper, Checkout COD/Store, Order History) | Phan Quang Thoại | Lý Tấn Đạt & Mông Ngọc Quang | 5 |
+| `KCPM-8` | Story | Hoàn thiện & kiểm thử **Flow 4** (Admin CRUD sản phẩm, phân trang `/page`, duyệt đơn, Dashboard) | Phan Quang Thoại | Phan Quang Thoại & Trần Phạm Đức Dũng | 5 |
+| `KCPM-9` | Task | Chạy Postman Collection Flow 2 & cập nhật kết quả vào `TEST_CASES.csv` | Phan Quang Thoại | Trần Thị Kiều | 3 |
+| `KCPM-10` | Task | Chạy Postman Collection Flow 1 & cập nhật kết quả vào `TEST_CASES.csv` | Phan Quang Thoại | Trương Gia Thinh | 3 |
+| `KCPM-11` | Task | Tổng hợp `TEST_REPORT.md` & báo cáo Weekly Meeting tối Thứ 6 | Phan Quang Thoại | Cả nhóm (Lead tổng hợp) | 3 |
 
 ---
 
@@ -53,8 +52,8 @@ Mọi commit đẩy lên repository **bắt buộc** bắt đầu bằng `<Task-
 
 ```bash
 # Ví dụ đúng chuẩn:
-git commit -m "KCPM-3 add in-memory cache and mongodb indexes for products"
-git commit -m "KCPM-4 fix infinite cart api loop in CartContext and Header"
-git commit -m "KCPM-10 add postman collection covering 4 main flows"
+git commit -m "KCPM-3 test product discovery and cache flow"
+git commit -m "KCPM-4 test register login and jwt authorization"
+git commit -m "KCPM-8 implement admin dashboard and product pagination"
 ```
-- **Branching:** Làm việc trên nhánh riêng theo task (`feat/KCPM-3-product-cache`, `fix/KCPM-4-cart-loop`), tạo Pull Request về `main` để Leader review và CI/CD tự động kiểm tra trước khi merge.
+- **Branching:** Làm việc trên nhánh riêng theo task (`feat/KCPM-3-product-flow`, `feat/KCPM-4-auth-flow`), tạo Pull Request về `main` để Leader review và CI/CD tự động kiểm tra trước khi merge.
