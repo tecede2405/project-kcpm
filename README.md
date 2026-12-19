@@ -25,11 +25,17 @@ project-kcpm/
 │   └── workflows/
 │       └── ci-cd.yml                      # CI/CD kiểm tra BE, build FE, auto-deploy Render & Vercel
 ├── docs/
-│   ├── SRS.md                             # Tài liệu Đặc tả Yêu cầu Phần mềm (SRS)
-│   ├── SPRINT_PLAN.md                     # Kế hoạch Scrum, lịch họp & phân công Jira
-│   ├── TEST_CASES.csv                     # Bộ 24 Test Cases (mở trực tiếp bằng Excel)
-│   ├── TEST_REPORT.md                     # Phương pháp thiết kế, thực thi & kết quả kiểm thử
-│   └── MobileShop.postman_collection.json # Postman Collection cho 4 Main Flows
+│   ├── srs/
+│   │   └── SRS.md                             # Tài liệu Đặc tả Yêu cầu Phần mềm (SRS)
+│   ├── planning/
+│   │   └── SPRINT_PLAN.md                     # Kế hoạch Scrum, lịch họp & phân công Jira
+│   ├── testing/
+│   │   ├── TEST_CASES.csv                     # Bộ 24 Test Cases (mở trực tiếp bằng Excel)
+│   │   └── TEST_REPORT.md                     # Phương pháp thiết kế, thực thi & kết quả kiểm thử
+│   ├── postman/
+│   │   └── MobileShop.postman_collection.json # Postman Collection cho 4 Main Flows
+│   └── reports/
+│       └── WEEKLY_REPORT_SPRINT_1.md          # Báo cáo tổng kết hàng tuần Sprint 1
 ├── backend/                               # Node.js + Express 5 + MongoDB (MVC)
 ├── frontend/                              # React 19 + Ant Design + Bootstrap + Chart.js
 ├── .gitignore                             # Bỏ qua node_modules, .env, build ở cả 2 thư mục
@@ -60,7 +66,7 @@ project-kcpm/
   # Ví dụ:
   git commit -m "KCPM-3 optimize product cache and mongodb index"
   ```
-- Xem chi tiết phân công từng Sprint tại [docs/SPRINT_PLAN.md](./docs/SPRINT_PLAN.md).
+- Xem chi tiết phân công từng Sprint tại [docs/planning/SPRINT_PLAN.md](./docs/planning/SPRINT_PLAN.md).
 
 ---
 
@@ -124,5 +130,5 @@ npm start
 
 ## 7. Kiểm thử Postman & CI/CD
 
-- **Postman:** Import file `docs/MobileShop.postman_collection.json` vào Postman và bấm **Run Collection** để kiểm thử tự động cả 4 Main Flows. Xem thêm chi tiết thiết kế & kết quả test tại [docs/TEST_REPORT.md](./docs/TEST_REPORT.md) và [docs/TEST_CASES.csv](./docs/TEST_CASES.csv).
+- **Postman:** Import file `docs/postman/MobileShop.postman_collection.json` vào Postman và bấm **Run Collection** để kiểm thử tự động cả 4 Main Flows. Xem thêm chi tiết thiết kế & kết quả test tại [docs/testing/TEST_REPORT.md](./docs/testing/TEST_REPORT.md) và [docs/testing/TEST_CASES.csv](./docs/testing/TEST_CASES.csv).
 - **CI/CD (GitHub Actions):** File [.github/workflows/ci-cd.yml](./.github/workflows/ci-cd.yml) tự động kiểm tra cú pháp Backend, build production Frontend khi push/PR, và tự động deploy lên **Render** (Backend) + **Vercel** (Frontend) khi merge vào `main` (khi đã cấu hình Secrets trên GitHub: `RENDER_DEPLOY_HOOK_URL`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`).

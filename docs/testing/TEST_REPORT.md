@@ -4,7 +4,7 @@
 ---
 
 ## 1. Phương pháp thiết kế Test Case
-Bộ Test Case (`docs/TEST_CASES.csv`, tổng cộng **24 Test Cases**) được thiết kế kết hợp các kỹ thuật kiểm thử hộp đen (Black-box Testing):
+Bộ Test Case (`docs/testing/TEST_CASES.csv`, tổng cộng **24 Test Cases**) được thiết kế kết hợp các kỹ thuật kiểm thử hộp đen (Black-box Testing):
 1. **Phân vùng tương đương (Equivalence Partitioning):** Phân chia dữ liệu hợp lệ / không hợp lệ cho Email, Password, số lượng giỏ hàng, trạng thái đơn hàng.
 2. **Phân tích giá trị biên (Boundary Value Analysis):** Kiểm tra số lượng giỏ hàng (`quantity >= 1`), phân trang (`page = 1`, trang cuối khi xóa hết phần tử), giới hạn sản phẩm (`limit = 20` theo danh mục, `limit = 10` giảm giá).
 3. **Chuyển đổi trạng thái (State Transition Testing):**
@@ -16,7 +16,7 @@ Bộ Test Case (`docs/TEST_CASES.csv`, tổng cộng **24 Test Cases**) được
 
 ## 2. Quy trình thực thi kiểm thử
 ### 2.1. Kiểm thử API tự động bằng Postman
-1. Mở **Postman** → chọn **Import** → chọn file `docs/MobileShop.postman_collection.json`.
+1. Mở **Postman** → chọn **Import** → chọn file `docs/postman/MobileShop.postman_collection.json`.
 2. Kiểm tra biến Collection `baseUrl` (mặc định `http://localhost:5000/api`, hoặc đổi sang URL Render khi test production).
 3. Chạy từng thư mục hoặc bấm **Run Collection** (Postman Collection Runner):
    - Các request `Login` tự động lưu `userToken` và `adminToken` vào Collection Variables.

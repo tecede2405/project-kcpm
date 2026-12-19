@@ -30,7 +30,7 @@
 | Task ID | Loại | Nội dung công việc | Reporter | Assignee | Story Point |
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | `KCPM-1` | Task | Khởi tạo monorepo GitHub, `.gitignore`, `README.md`, cấu trúc `docs/` | Phan Quang Thoại | Phan Quang Thoại | 2 |
-| `KCPM-2` | Task | Hoàn thiện tài liệu đặc tả `docs/SRS.md` (Use Case, Sequence, ERD, API) | Phan Quang Thoại | Phan Quang Thoại | 3 |
+| `KCPM-2` | Task | Hoàn thiện tài liệu đặc tả `docs/srs/SRS.md` (Use Case, Sequence, ERD, API) | Phan Quang Thoại | Phan Quang Thoại | 3 |
 | `KCPM-3` | Story | Kiểm thử & tối ưu **Flow 2** (API sản phẩm, Cache, Sidebar, Search) | Phan Quang Thoại | Trần Thị Kiều | 3 |
 | `KCPM-4` | Story | Kiểm thử & tối ưu **Flow 1** (Đăng ký, Đăng nhập, JWT, chặn quyền 403) | Phan Quang Thoại | Trương Gia Thinh | 3 |
 | `KCPM-5` | Story | Chuẩn bị API & UI cho **Flow 3** (Giỏ hàng, Đặt/Hủy đơn) | Phan Quang Thoại | Lý Tấn Đạt & Mông Ngọc Quang | 5 |
@@ -41,9 +41,9 @@
 | :--- | :--- | :--- | :--- | :--- | :---: |
 | `KCPM-7` | Story | Hoàn thiện & kiểm thử **Flow 3** (Cart stepper, Checkout COD/Store, Order History) | Phan Quang Thoại | Lý Tấn Đạt & Mông Ngọc Quang | 5 |
 | `KCPM-8` | Story | Hoàn thiện & kiểm thử **Flow 4** (Admin CRUD sản phẩm, phân trang `/page`, duyệt đơn, Dashboard) | Phan Quang Thoại | Phan Quang Thoại & Trần Phạm Đức Dũng | 5 |
-| `KCPM-9` | Task | Chạy Postman Collection Flow 2 & cập nhật kết quả vào `TEST_CASES.csv` | Phan Quang Thoại | Trần Thị Kiều | 3 |
-| `KCPM-10` | Task | Chạy Postman Collection Flow 1 & cập nhật kết quả vào `TEST_CASES.csv` | Phan Quang Thoại | Trương Gia Thinh | 3 |
-| `KCPM-11` | Task | Tổng hợp `TEST_REPORT.md` & báo cáo Weekly Meeting tối Thứ 6 | Phan Quang Thoại | Cả nhóm (Lead tổng hợp) | 3 |
+| `KCPM-9` | Task | Chạy Postman Collection Flow 2 & cập nhật kết quả vào `docs/testing/TEST_CASES.csv` | Phan Quang Thoại | Trần Thị Kiều | 3 |
+| `KCPM-10` | Task | Chạy Postman Collection Flow 1 & cập nhật kết quả vào `docs/testing/TEST_CASES.csv` | Phan Quang Thoại | Trương Gia Thinh | 3 |
+| `KCPM-11` | Task | Tổng hợp `docs/testing/TEST_REPORT.md` & báo cáo Weekly Meeting tối Thứ 6 | Phan Quang Thoại | Cả nhóm (Lead tổng hợp) | 3 |
 
 ---
 
