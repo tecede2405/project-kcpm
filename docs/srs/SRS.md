@@ -12,20 +12,7 @@ Hệ thống gồm 2 thành phần chính trong mô hình Client–Server:
 - **Backend (`backend/`):** RESTful API xây dựng theo kiến trúc **MVC** trên Node.js, Express 5, MongoDB (Mongoose), xác thực JWT và tối ưu hiệu năng bằng `node-cache` + HTTP `Cache-Control` + `compression` (gzip/brotli).
 - **Frontend (`frontend/`):** Single Page Application (SPA) xây dựng trên React 19, React Router v7, Ant Design, React-Bootstrap, Chart.js.
 
-```mermaid
-flowchart LR
-    Client["Trình duyệt Client / Admin (React 19 SPA)"]
-    API["Express 5 Server (CORS + Compression)"]
-    MW["Auth Middleware (verifyToken / verifyAdmin)"]
-    Ctrl["Controllers (Auth, Product, User, Order, Admin)"]
-    Cache["In-memory Cache (NodeCache TTL 30s-120s)"]
-    DB[("MongoDB Atlas (Mongoose + Indexes)")]
-
-    Client <-->|HTTPS JSON / JWT| API
-    API --> MW --> Ctrl
-    Ctrl <-->|GET Read-through / Invalidate| Cache
-    Ctrl <-->|CRUD / Aggregate / .lean| DB
-```
+![Sơ đồ Kiến trúc hệ thống](./images/02_system_architecture.png)
 
 ---
 
@@ -37,40 +24,7 @@ flowchart LR
 | **Quản trị viên (Admin)** | Tài khoản quản trị (`role: "admin"`) | Quản lý CRUD sản phẩm, đổi trạng thái, duyệt đơn hàng, xem Dashboard thống kê |
 
 ### 2.1. Sơ đồ Use Case tổng quát (Use Case Diagram)
-```mermaid
-flowchart LR
-    Guest(["Khách (Guest)"])
-    User(["Khách hàng (User)"])
-    Admin(["Quản trị viên (Admin)"])
-
-    subgraph System["Hệ thống UTH Mobile Shop"]
-        UC1["UC1: Đăng ký / Đăng nhập"]
-        UC2["UC2: Xem & Lọc sản phẩm"]
-        UC3["UC3: Tìm kiếm sản phẩm"]
-        UC4["UC4: Xem chi tiết sản phẩm"]
-        UC5["UC5: Quản lý giỏ hàng"]
-        UC6["UC6: Đặt hàng (COD / Store)"]
-        UC7["UC7: Xem lịch sử & Hủy đơn pending"]
-        UC8["UC8: Quản lý sản phẩm (CRUD)"]
-        UC9["UC9: Duyệt đơn hàng"]
-        UC10["UC10: Xem Dashboard thống kê"]
-    end
-
-    Guest --> UC1
-    Guest --> UC2
-    Guest --> UC3
-    Guest --> UC4
-
-    User -->|Kế thừa| Guest
-    User --> UC5
-    User --> UC6
-    User --> UC7
-
-    Admin --> UC1
-    Admin --> UC8
-    Admin --> UC9
-    Admin --> UC10
-```
+![Sơ đồ Use Case tổng quát](./images/01_use_case_diagram.png)
 
 ### 2.2. Bảng Đặc tả Use Case chi tiết (Use Case Specification)
 | Mã UC | Tên Use Case | Tác nhân | Tiền điều kiện | Luồng sự kiện chính | Luồng ngoại lệ | Hậu điều kiện |
@@ -99,25 +53,7 @@ flowchart LR
   4. Hệ thống đối chiếu mật khẩu; nếu hợp lệ trả về JWT `token` (hạn `1d`, payload `{ id, role }`) và thông tin `user`.
   5. Khi gọi API cần xác thực, middleware `verifyToken` kiểm tra `Authorization: Bearer <token>`, và `verifyAdmin` kiểm tra `req.user.role === "admin"`.
 
-```mermaid
-sequenceDiagram
-    actor U as Client
-    participant FE as React Frontend
-    participant BE as Express API
-    participant DB as MongoDB
-
-    U->>FE: Nhập email & password
-    FE->>BE: POST /api/auth/login
-    BE->>DB: User.findOne({ email })
-    DB-->>BE: User document (hashed password)
-    BE->>BE: bcrypt.compare() & jwt.sign()
-    alt Sai mật khẩu hoặc không tồn tại
-        BE-->>FE: 401 / 404 Thông báo lỗi
-    else Hợp lệ
-        BE-->>FE: 200 OK { token, user }
-        FE->>FE: Lưu token vào localStorage
-    end
-```
+![Sequence Diagram Flow 1 - Auth](./images/03_sequence_flow1_auth.png)
 
 ### Flow 2: Khám phá, Lọc & Tìm kiếm Sản phẩm (Product Discovery Flow)
 - **Mục tiêu:** Cho phép khách hàng duyệt danh mục, lọc theo hãng/loại và tìm kiếm sản phẩm với tốc độ phản hồi nhanh.
@@ -127,116 +63,27 @@ sequenceDiagram
   3. Tìm kiếm từ khóa theo tên (`GET /api/products/search?name=...`).
   4. Backend phục vụ qua tầng In-memory Cache (`node-cache`, TTL 30s–60s) + MongoDB Compound Index + `.lean()` + HTTP `Cache-Control`.
 
-```mermaid
-sequenceDiagram
-    actor U as Client
-    participant FE as React Frontend
-    participant Cache as NodeCache
-    participant DB as MongoDB
-
-    U->>FE: Mở Trang chủ / Tìm kiếm
-    FE->>Cache: GET /api/products/category/smartphone
-    alt Cache HIT
-        Cache-->>FE: Trả dữ liệu ngay (X-Cache: HIT)
-    else Cache MISS
-        Cache->>DB: Product.find().lean()
-        DB-->>Cache: Danh sách sản phẩm
-        Cache-->>FE: Lưu TTL 60s & trả về (X-Cache: MISS)
-    end
-```
+![Sequence Diagram Flow 2 - Product Cache](./images/04_sequence_flow2_product_cache.png)
 
 ### Flow 3: Giỏ hàng & Đặt / Hủy Đơn hàng (Cart & Checkout Flow)
 - **Mục tiêu:** Cho phép khách hàng thêm/sửa/xóa sản phẩm trong giỏ, đặt hàng (COD hoặc nhận tại cửa hàng) và theo dõi/hủy đơn.
 
-```mermaid
-sequenceDiagram
-    actor U as User
-    participant FE as React Frontend
-    participant BE as Express API
-    participant DB as MongoDB
-
-    U->>FE: Xác nhận đặt hàng (/checkout)
-    FE->>BE: POST /api/orders (Bearer token)
-    BE->>DB: Order.save() (status = pending)
-    BE->>DB: User.updateOne({ $set: { cart: [] } })
-    BE->>BE: Xóa cache dashboard
-    BE-->>FE: 201 Created { order }
-    U->>FE: Hủy đơn pending (/order-history)
-    FE->>BE: PATCH /api/orders/:id/cancel
-    BE->>DB: Order.findOneAndUpdate(status -> cancelled)
-    BE-->>FE: 200 OK
-```
+![Sequence Diagram Flow 3 - Cart & Order](./images/05_sequence_flow3_cart_order.png)
 
 #### Sơ đồ Hoạt động Quy trình Đặt hàng (Activity Diagram — Checkout Flow)
-```mermaid
-flowchart TD
-    A([Bắt đầu]) --> B[Kiểm tra đăng nhập & giỏ hàng]
-    B -->|Chưa đăng nhập| C[Chuyển hướng /login]
-    B -->|Giỏ hàng trống| D[Thông báo giỏ trống]
-    B -->|Có sản phẩm| E[Chọn phương thức nhận hàng]
-    E -->|COD| F[Nhập Họ tên, SĐT, Địa chỉ]
-    E -->|Tại cửa hàng| G[Nhập Họ tên, SĐT, Ngày & Giờ đến]
-    F --> H[Gửi POST /api/orders]
-    G --> H
-    H --> I{Hợp lệ?}
-    I -->|items rỗng| J[Trả về 400 Bad Request]
-    I -->|Hợp lệ| K[Lưu Order status = pending]
-    K --> L[Làm trống user.cart & Xóa cache Dashboard]
-    L --> M([Thông báo đặt hàng thành công])
-```
+![Activity Diagram - Checkout Flow](./images/07_activity_checkout.png)
 
 ### Flow 4: Quản trị Sản phẩm, Duyệt đơn & Dashboard (Admin & Analytics Flow)
 - **Mục tiêu:** Giúp Admin quản lý kho sản phẩm, xử lý đơn hàng và theo dõi doanh thu.
 
-```mermaid
-sequenceDiagram
-    actor A as Admin
-    participant FE as Admin UI
-    participant BE as Express API
-    participant DB as MongoDB
-
-    A->>FE: Thêm / Sửa / Xóa sản phẩm
-    FE->>BE: POST/PUT/DELETE /api/admin/products
-    BE->>DB: Cập nhật collection products
-    BE->>BE: Invalidate cache products
-    BE-->>FE: 200/201 OK
-    A->>FE: Duyệt đơn hàng (/admin/orders)
-    FE->>BE: PATCH /api/admin/orders/:id/confirm
-    BE->>DB: Cập nhật status = confirmed
-    BE->>BE: Invalidate cache dashboard
-    BE-->>FE: 200 OK
-    A->>FE: Mở Dashboard (/admin)
-    FE->>BE: GET /api/admin/dashboard
-    BE->>DB: Aggregate doanh thu, trạng thái, top 5 ($lookup)
-    BE-->>FE: 200 OK (cached 120s)
-```
+![Sequence Diagram Flow 4 - Admin & Dashboard](./images/06_sequence_flow4_admin_dashboard.png)
 
 ---
 
 ## 4. Sơ đồ Chuyển đổi Trạng thái (State Machine Diagrams)
+*(Bao gồm vòng đời trạng thái Đơn hàng `Order.status` và vòng đời trạng thái Sản phẩm `Product.status` & `deleted`)*
 
-### 4.1. Vòng đời Trạng thái Đơn hàng (`Order.status`)
-```mermaid
-stateDiagram-v2
-    [*] --> pending : User đặt hàng (POST /api/orders)
-    pending --> confirmed : Admin duyệt đơn (PATCH /api/admin/orders/:id/confirm)
-    pending --> cancelled : User hủy đơn (PATCH /api/orders/:id/cancel)
-    confirmed --> completed : Hoàn tất giao hàng
-    completed --> [*]
-    cancelled --> [*]
-```
-
-### 4.2. Vòng đời Trạng thái Sản phẩm (`Product.status` & `deleted`)
-```mermaid
-stateDiagram-v2
-    [*] --> active : Admin tạo mới (mặc định)
-    active --> inactive : Admin chuyển hết hàng
-    inactive --> active : Admin mở bán lại
-    coming --> active : Mở bán chính thức
-    active --> deleted_soft : Admin xóa mềm (deleted = true)
-    inactive --> deleted_soft : Admin xóa mềm (deleted = true)
-    deleted_soft --> [*]
-```
+![Sơ đồ chuyển đổi trạng thái Đơn hàng & Sản phẩm](./images/08_state_order_product.png)
 
 ---
 
@@ -255,39 +102,7 @@ stateDiagram-v2
 ---
 
 ## 6. Thiết kế Cơ sở dữ liệu (MongoDB / Mongoose) & Sơ đồ ERD
-```mermaid
-erDiagram
-    USER ||--o{ ORDER : "places"
-    USER {
-        ObjectId _id PK
-        String username
-        String email UK
-        String password
-        String role
-        Array cart
-    }
-    PRODUCT {
-        ObjectId _id PK
-        String name
-        String brand
-        String category
-        Number price
-        Number discount
-        Number stock
-        String status
-        Boolean deleted
-    }
-    ORDER {
-        ObjectId _id PK
-        ObjectId userId FK
-        Array items
-        String method
-        Object info
-        Number total
-        String status
-    }
-    ORDER }o--|{ PRODUCT : "contains"
-```
+![Sơ đồ ERD MongoDB](./images/09_erd_database.png)
 - **Collection `users`:** `_id`, `username`, `email` (unique), `password` (bcrypt hash), `role` (`"user" | "admin"`), `cart` (`[{ productId, quantity }]`).
 - **Collection `products`:** `_id`, `name`, `brand`, `category`, `price`, `discount`, `stock`, `thumbnail`, `images[]`, `specs` (`screen`, `chip`, `ram`, `storage`, `battery`, `camera`, `weight`), `description`, `status` (`"active" | "inactive" | "coming"`), `deleted` (Boolean), `createdAt`, `updatedAt`.
   - *Indexes:* `{ deleted: 1, status: 1, category: 1 }`, `{ deleted: 1, status: 1, discount: -1 }`, `{ deleted: 1, status: 1, brand: 1 }`, `{ deleted: 1, createdAt: 1, _id: 1 }`.
