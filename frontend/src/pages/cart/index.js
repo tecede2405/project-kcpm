@@ -1,6 +1,6 @@
 // src/pages/Cart.js
 import React, { useEffect } from "react";
-import { Button } from "react-bootstrap";
+import { Button, Spinner } from "react-bootstrap";
 import { FaShoppingCart, FaTrash, FaCreditCard } from "react-icons/fa";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
@@ -10,7 +10,7 @@ import "./style.css";
 const Cart = () => {
   const API_URL = process.env.REACT_APP_API_URL;
   const navigate = useNavigate();
-  const { cart, setCart, fetchCart } = useCart();
+  const { cart, setCart, cartLoading } = useCart();
   const [updatingId, setUpdatingId] = React.useState(null);
   const token = localStorage.getItem("token");
 
@@ -19,9 +19,8 @@ const Cart = () => {
   }, []);
 
   useEffect(() => {
-    if (token) fetchCart();
-    else navigate("/login");
-  }, [token, navigate, fetchCart]);
+    if (!token) navigate("/login");
+  }, [token, navigate]);
 
   const handleRemove = async (productId) => {
     const confirm = await Swal.fire({
@@ -170,7 +169,12 @@ const Cart = () => {
         )}
       </div>
 
-      {validItems.length === 0 ? (
+      {cartLoading && validItems.length === 0 ? (
+        <div className="shop-empty-card">
+          <Spinner animation="border" variant="primary" className="mb-3" />
+          <p className="text-muted mb-0">Đang tải giỏ hàng...</p>
+        </div>
+      ) : validItems.length === 0 ? (
         <div className="shop-empty-card">
           <div className="shop-empty-icon">
             <FaShoppingCart />
@@ -188,6 +192,8 @@ const Cart = () => {
               const product = item.productId;
               const unitPrice = getDiscountedPrice(item);
               const isBusy = updatingId === product._id;
+              const maxStock = typeof product.stock === "number" ? product.stock : Infinity;
+              const reachedMax = item.quantity >= maxStock;
 
               return (
                 <div key={product._id} className="cart-item-card">
@@ -203,6 +209,9 @@ const Cart = () => {
                       <div className="cart-item-name">{product.name}</div>
                       <div className="cart-item-unit-price">
                         Đơn giá: {unitPrice.toLocaleString("vi-VN")}₫
+                        {maxStock !== Infinity && (
+                          <span className="ms-2 text-muted small">(Kho: {maxStock})</span>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -212,8 +221,13 @@ const Cart = () => {
                       <button
                         type="button"
                         className="cart-qty-btn"
-                        disabled={item.quantity <= 1 || isBusy}
-                        onClick={() => handleQuantityChange(product._id, item.quantity - 1)}
+                        disabled={isBusy}
+                        title={item.quantity <= 1 ? "Giảm về 0 để xóa sản phẩm" : "Giảm số lượng"}
+                        onClick={() =>
+                          item.quantity <= 1
+                            ? handleRemove(product._id)
+                            : handleQuantityChange(product._id, item.quantity - 1)
+                        }
                       >
                         −
                       </button>
@@ -221,7 +235,8 @@ const Cart = () => {
                       <button
                         type="button"
                         className="cart-qty-btn"
-                        disabled={isBusy}
+                        disabled={isBusy || reachedMax}
+                        title={reachedMax ? `Tối đa ${maxStock} sản phẩm trong kho` : "Tăng số lượng"}
                         onClick={() => handleQuantityChange(product._id, item.quantity + 1)}
                       >
                         +

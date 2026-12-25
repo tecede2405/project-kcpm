@@ -18,6 +18,7 @@ function Header({ onToggleSidebar, sidebarVisible = false }) {
   const [showUserModal, setShowUserModal] = useState(false);
   const mobileInputRef = useRef(null);
   const userMenuRef = useRef(null);
+  const prevUserIdRef = useRef(null);
   const { cartCount, fetchCart, setCart } = useCart();
 
   // Đồng bộ user từ localStorage khi đổi route (vd sau khi login)
@@ -27,11 +28,16 @@ function Header({ onToggleSidebar, sidebarVisible = false }) {
     setUser(parsedUser);
   }, [location.pathname]);
 
-  // Chỉ fetch giỏ hàng khi trạng thái đăng nhập thay đổi, không spam mỗi lần đổi route
+  // Chỉ fetch lại giỏ hàng khi user vừa đăng nhập (tránh gọi trùng với CartContext khi reload)
   useEffect(() => {
-    if (user) {
-      fetchCart();
-    } else {
+    const currentUserId = user?._id || user?.id || null;
+    if (currentUserId && prevUserIdRef.current !== currentUserId) {
+      if (prevUserIdRef.current !== null) {
+        fetchCart();
+      }
+      prevUserIdRef.current = currentUserId;
+    } else if (!currentUserId) {
+      prevUserIdRef.current = null;
       setCart([]);
     }
   }, [user, fetchCart, setCart]);
