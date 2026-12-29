@@ -1,0 +1,6 @@
+keyword,expectedStatus
+iphone,200
+xyz123,200
+@#$%,200
+(,200
+,400
