@@ -4,8 +4,7 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon --inspect server.js",
+    "test": "node --test --test-reporter=./tests/reporter.js tests/unit.test.js",    "dev": "nodemon --inspect server.js",
     "start": "node server.js"
   },
   "keywords": [],

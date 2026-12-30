@@ -1,6 +1,5 @@
 import express from 'express';
-import { index, getFilteredProducts,searchByName,getProductsByCategory, getProductsByDiscount } from '../controllers/product.controller.js';
-
+import { index, getFilteredProducts, searchByName, getProductsByCategory, getProductsByDiscount, getProductById } from '../controllers/product.controller.js';
 const router = express.Router();
 
 //Trang chủ (lấy ra tất cả sản phẩm )
@@ -20,5 +19,5 @@ router.get('/category/:category', getProductsByCategory); // 👈 Thêm dòng n�
 // Lọc sản phẩm giảm giá trên X%
 router.get("/discount/:percentage", getProductsByDiscount);
 
-
+router.get("/:id", getProductById);
 export default router;
