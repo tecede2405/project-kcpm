@@ -1,0 +1,4 @@
+email,password,expectedStatus
+thinh43999@gmail.com,160905,200
+thinh43999@gmail.com,sai_mat_khau,401
+email_khong_ton_tai_99@gmail.com,123456,404
