@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import Product from '../models/products.model.js';
 import {
   CACHE_PREFIXES,
@@ -180,5 +181,32 @@ export const getProductsByDiscount = async (req, res) => {
       message: "Lỗi khi lấy danh sách sản phẩm giảm giá",
       error: error.message,
     });
+  }
+};
+// [GET] /api/products/:id Lấy chi tiết sản phẩm
+export const getProductById = async (req, res) => {
+  try {
+    const { id } = req.params;
+    if (!mongoose.isValidObjectId(id)) {
+      return res.status(404).json({ message: "Không tìm thấy sản phẩm" });
+    }
+
+    const key = buildCacheKey(CACHE_PREFIXES.PRODUCTS, { endpoint: "detail", id });
+    const product = await getOrSetCache(
+      key,
+      PRODUCT_CACHE_TTL,
+      () => Product.findOne({ _id: id, deleted: false, status: "active" }).lean(),
+      res
+    );
+
+    if (!product) {
+      return res.status(404).json({ message: "Không tìm thấy sản phẩm" });
+    }
+
+    setPublicCacheHeaders(res, PRODUCT_CACHE_TTL);
+    res.status(200).json(product);
+  } catch (error) {
+    console.error("Lỗi khi lấy chi tiết sản phẩm:", error);
+    res.status(500).json({ message: "Lỗi server" });
   }
 };
