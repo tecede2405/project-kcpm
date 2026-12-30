@@ -30,9 +30,12 @@ jobs:
       - name: Verify backend syntax
         run: |
           node --check server.js
-          for f in config/*.js controllers/*.js middlewares/*.js models/*.js routes/*.js utils/*.js; do
+          for f in config/*.js controllers/*.js middlewares/*.js models/*.js routes/*.js utils/*.js tests/*.js; do
             node --check "$f"
           done
+
+      - name: Run backend unit tests
+        run: npm test
 
   frontend-ci:
     name: Frontend Build Check
