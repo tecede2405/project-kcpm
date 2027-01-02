@@ -3,10 +3,10 @@
 ## 1. Thông tin Nhóm & Vai trò (6 thành viên — Chia theo độ khó Flow)
 | STT | Họ và Tên | MSSV | Flow phụ trách (theo độ khó) | Vai trò trên Jira |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | **Phan Quang Thoại** | `051205011407` | **Nhóm trưởng (Leader)** · **Flow 4** (Khó nhất: Admin & Dashboard) | **Project Lead / Reporter chính / Assignee** |
-| 2 | **Trần Phạm Đức Dũng** | `080206004116` | **Flow 4** (Khó nhất: Admin, Cache, CI/CD) | **Assignee / Developer** |
-| 3 | **Lý Tấn Đạt** | `056206007504` | **Flow 3** (Khá: Giỏ hàng & Đặt/Hủy đơn - Client) | **Assignee / Developer & QA** |
-| 4 | **Mông Ngọc Quang** | `067206000767` | **Flow 3** (Khá: Giỏ hàng & Đặt/Hủy đơn - API/UI) | **Assignee / Developer & QA** |
+| 1 | **Phan Quang Thoại** | `051205011407` | **Nhóm trưởng (Leader)** · **Flow 4 (Phần 1):** Quản lý Sản phẩm Admin (CRUD) | **Project Lead / Reporter chính / Assignee** |
+| 2 | **Trần Phạm Đức Dũng** | `080206004116` | **Flow 4 (Phần 2):** Duyệt Đơn hàng, Dashboard, Chi tiết SP & CI/CD | **Assignee / Developer** |
+| 3 | **Lý Tấn Đạt** | `056206007504` | **Flow 3 (Phần 1):** Giỏ hàng (Cart) | **Assignee / Developer & QA** |
+| 4 | **Mông Ngọc Quang** | `067206000767` | **Flow 3 (Phần 2):** Đặt hàng & Hủy đơn (Order) | **Assignee / Developer & QA** |
 | 5 | **Trần Thị Kiều** | `024305000015` | **Flow 2** (Dễ nhất: Xem, Lọc & Tìm kiếm Sản phẩm) | **Reporter (Bug) / Assignee (QA)** |
 | 6 | **Trương Gia Thinh** | `087206007708` | **Flow 1** (Dễ–TB: Đăng ký, Đăng nhập & Phân quyền) | **Reporter (Bug) / Assignee (QA)** |
 

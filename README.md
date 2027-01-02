@@ -8,10 +8,10 @@ Hệ thống thương mại điện tử bán thiết bị di động (**Backend
 
 | STT | Họ và Tên | MSSV | Flow phụ trách | Vai trò Jira |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | **Phan Quang Thoại** | `051205011407` | **Nhóm trưởng (Leader)** · **Flow 4** (Admin & Dashboard) | Project Lead / Reporter chính / Assignee |
-| 2 | **Trần Phạm Đức Dũng** | `080206004116` | **Flow 4** (Admin, Cache, CI/CD) | Assignee / Developer |
-| 3 | **Lý Tấn Đạt** | `056206007504` | **Flow 3** (Giỏ hàng & Đặt/Hủy đơn) | Assignee / Developer & QA |
-| 4 | **Mông Ngọc Quang** | `067206000767` | **Flow 3** (Giỏ hàng & Đặt/Hủy đơn) | Assignee / Developer & QA |
+| 1 | **Phan Quang Thoại** | `051205011407` | **Nhóm trưởng (Leader)** · **Flow 4 (Phần 1):** Quản lý Sản phẩm Admin (CRUD) | Project Lead / Reporter chính / Assignee |
+| 2 | **Trần Phạm Đức Dũng** | `080206004116` | **Flow 4 (Phần 2):** Duyệt Đơn hàng, Dashboard, Chi tiết SP & CI/CD | Assignee / Developer |
+| 3 | **Lý Tấn Đạt** | `056206007504` | **Flow 3 (Phần 1):** Giỏ hàng (Cart) | Assignee / Developer & QA |
+| 4 | **Mông Ngọc Quang** | `067206000767` | **Flow 3 (Phần 2):** Đặt hàng & Hủy đơn (Order) | Assignee / Developer & QA |
 | 5 | **Trần Thị Kiều** | `024305000015` | **Flow 2** (Xem, Lọc & Tìm kiếm Sản phẩm) | Reporter (Bug) / Assignee (QA) |
 | 6 | **Trương Gia Thinh** | `087206007708` | **Flow 1** (Đăng ký, Đăng nhập & Phân quyền) | Reporter (Bug) / Assignee (QA) |
 
@@ -26,16 +26,19 @@ project-kcpm/
 │       └── ci-cd.yml                      # CI/CD kiểm tra BE, build FE, auto-deploy Render & Vercel
 ├── docs/
 │   ├── srs/
-│   │   └── SRS.md                             # Tài liệu Đặc tả Yêu cầu Phần mềm (SRS)
+│   │   ├── SRS.md                             # Tài liệu Đặc tả Yêu cầu Phần mềm (SRS)
+│   │   └── images/                            # 9 sơ đồ Use Case, Architecture, Sequence, Activity, State, ERD
 │   ├── planning/
 │   │   └── SPRINT_PLAN.md                     # Kế hoạch Scrum, lịch họp & phân công Jira
 │   ├── testing/
-│   │   ├── TEST_CASES.csv                     # Bộ 24 Test Cases (mở trực tiếp bằng Excel)
+│   │   ├── TEST_CASES.csv                     # Bộ 40 Test Cases (mở trực tiếp bằng Excel)
 │   │   └── TEST_REPORT.md                     # Phương pháp thiết kế, thực thi & kết quả kiểm thử
 │   ├── postman/
-│   │   └── MobileShop.postman_collection.json # Postman Collection cho 4 Main Flows
+│   │   ├── MobileShop.postman_collection.json # Postman Collection cho 4 Main Flows
+│   │   ├── data_flow1_login.csv               # Dữ liệu test tự động Flow 1 (Login)
+│   │   └── data_flow2_search.csv              # Dữ liệu test tự động Flow 2 (Search)
 │   └── reports/
-│       └── WEEKLY_REPORT_SPRINT_1.md          # Báo cáo tổng kết hàng tuần Sprint 1
+│       └── WEEKLY_REPORT_SPRINT_*.md          # Báo cáo tổng kết hàng tuần (Sprint 1, 2, 3...)
 ├── backend/                               # Node.js + Express 5 + MongoDB (MVC)
 ├── frontend/                              # React 19 + Ant Design + Bootstrap + Chart.js
 ├── .gitignore                             # Bỏ qua node_modules, .env, build ở cả 2 thư mục
@@ -108,6 +111,7 @@ npm start
 | Products | `GET` | `/api/products/search?name=` | Public | Tìm kiếm sản phẩm theo tên |
 | Products | `GET` | `/api/products/category/:category` | Public | Lấy tối đa 20 sản phẩm theo danh mục |
 | Products | `GET` | `/api/products/discount/:percentage` | Public | Lấy tối đa 10 sản phẩm giảm giá trên X% |
+| Products | `GET` | `/api/products/:id` | Public | Lấy chi tiết 1 sản phẩm đang `active` |
 | Cart | `GET` | `/api/users/cart` | Bearer Token | Lấy giỏ hàng hiện tại |
 | Cart | `POST` | `/api/users/cart` | Bearer Token | Thêm sản phẩm vào giỏ |
 | Cart | `PATCH` | `/api/users/cart/:productId` | Bearer Token | Cập nhật số lượng sản phẩm trong giỏ |
@@ -131,4 +135,4 @@ npm start
 ## 7. Kiểm thử Postman & CI/CD
 
 - **Postman:** Import file `docs/postman/MobileShop.postman_collection.json` vào Postman và bấm **Run Collection** để kiểm thử tự động cả 4 Main Flows. Xem thêm chi tiết thiết kế & kết quả test tại [docs/testing/TEST_REPORT.md](./docs/testing/TEST_REPORT.md) và [docs/testing/TEST_CASES.csv](./docs/testing/TEST_CASES.csv).
-- **CI/CD (GitHub Actions):** File [.github/workflows/ci-cd.yml](./.github/workflows/ci-cd.yml) tự động kiểm tra cú pháp Backend, build production Frontend khi push/PR, và tự động deploy lên **Render** (Backend) + **Vercel** (Frontend) khi merge vào `main` (khi đã cấu hình Secrets trên GitHub: `RENDER_DEPLOY_HOOK_URL`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`).
+- **CI/CD (GitHub Actions):** File [.github/workflows/ci-cd.yml](./.github/workflows/ci-cd.yml) tự động kiểm tra cú pháp Backend, chạy Unit Test (`npm test`), build production Frontend khi push/PR, và tự động deploy lên **Render** (Backend) + **Vercel** (Frontend) khi merge vào `main` (khi đã cấu hình Secrets trên GitHub: `RENDER_DEPLOY_HOOK_URL`, `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`).

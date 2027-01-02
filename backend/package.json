@@ -4,7 +4,8 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "test": "node --test --test-reporter=./tests/reporter.js tests/unit.test.js",    "dev": "nodemon --inspect server.js",
+    "test": "node --test --test-reporter=./tests/reporter.js tests/unit.test.js",    
+    "dev": "nodemon --inspect server.js",
     "start": "node server.js"
   },
   "keywords": [],
